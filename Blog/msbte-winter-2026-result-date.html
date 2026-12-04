@@ -241,8 +241,8 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
+            background-color: #f9fafb;
+            color: #111827;
         }
         h1, h2, h3, .font-display {
             font-family: 'Clash Display', sans-serif;
@@ -259,7 +259,12 @@
         .overview-table th, .overview-table td {
             padding: 0.75rem 1rem;
             text-align: left;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 1.75rem !important; line-height: 2.15rem !important; }
+            h2 { font-size: 1.25rem !important; line-height: 1.65rem !important; }
+            h3 { font-size: 1.05rem !important; line-height: 1.45rem !important; }
         }
         @media (max-width: 640px) {
             .overview-table th, .overview-table td {
@@ -302,7 +307,7 @@
                                 <span>Subject Notes</span>
                             </a>
                             <a href="/pyq/" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 font-medium transition">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span>
                                 <span>Question Papers (PYQ)</span>
                             </a>
                             <a href="/model-answer/" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 font-medium transition">
@@ -331,7 +336,7 @@
                         </button>
                         <div class="dropdown-menu absolute left-0 top-full -mt-1 w-52 bg-white rounded-xl shadow-xl border border-gray-100 py-2 hidden group-hover:block transition-all z-50">
                             <a href="/jobs/" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 font-medium transition">
-                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
                                 <span>Jobs Portal</span>
                             </a>
                             <a href="/internships" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 font-medium transition">
@@ -421,15 +426,15 @@
             <span class="w-2 h-2 rounded-full bg-blue-600"></span>
             MSBTE Result Update • A.Y. 2026-27
         </div>
-        <h1 class="text-2xl sm:text-4xl font-bold text-gray-900 font-display leading-tight" itemprop="headline">
+        <h1 class="text-3xl sm:text-4xl font-bold text-blue-600 font-display leading-tight" itemprop="headline">
             When Will MSBTE Winter 2026 Result Be Declared? Date, Steps &amp; Latest Update
         </h1>
-        <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-gray-600">
-            <span>By <strong itemprop="author" class="text-gray-900">MSBTE Notes &amp; Info Team</strong></span>
+        <div class="mt-3 flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600">
+            <span>Published by <strong itemprop="author" class="text-gray-800">MSBTE Notes &amp; Info Team</strong></span>
             <span>&middot;</span>
             <span>Last Updated: <time datetime="2026-12-04" itemprop="dateModified" class="font-medium text-gray-800">December 4, 2026</time></span>
             <span>&middot;</span>
-            <span class="text-blue-700 font-semibold">5 min read</span>
+            <span class="text-green-600 font-semibold">5 min read</span>
         </div>
         <p class="mt-4 text-base sm:text-lg text-gray-700 leading-relaxed" itemprop="description">
             Waiting for your <strong>MSBTE Winter 2026 result</strong>? According to the official A.Y. 2026-27 Academic Calendar, the Maharashtra State Board of Technical Education (MSBTE) is tentatively scheduled to declare the Winter 2026 diploma exam results in the <strong>second week of January 2027</strong>.
@@ -443,7 +448,35 @@
             <img src="/resourse/blog-resourse/msbte-winter-2026-result-date.png"
                 alt="When Will MSBTE Winter 2026 Result Be Declared - Expected Date January 2027"
                 width="1200" height="630"
-                class="rounded-2xl w-full shadow-lg mb-8 border border-gray-200 object-cover bg-white">
+                class="rounded-2xl w-full shadow-xl mb-8 border border-gray-100 object-cover bg-white">
+
+            <!-- Subscribe Promo Box (Site Blog Signature) -->
+            <div class="bg-gradient-to-r from-red-50 to-white border border-red-100 p-5 rounded-xl shadow-sm mb-8 flex flex-col md:flex-row items-center gap-4">
+                <div class="bg-red-500 text-white rounded-full p-3 flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                    </svg>
+                </div>
+                <div class="flex-grow text-center md:text-left">
+                    <div class="font-bold text-gray-900 text-lg font-display">Subscribe to Our YouTube Channel!</div>
+                    <p class="text-gray-600 text-sm mt-1">Get the latest MSBTE result notifications, exam updates, and study lectures directly on YouTube.</p>
+                </div>
+                <a href="https://www.youtube.com/@msbte-notes-and-info" target="_blank" rel="noopener noreferrer"
+                    class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-full transition flex-shrink-0 whitespace-nowrap text-sm">
+                    Subscribe
+                </a>
+            </div>
+
+            <!-- TL;DR Key Takeaways (Site Blog Signature) -->
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 sm:p-5 rounded-r-xl mb-8">
+                <p class="font-bold text-blue-800 font-display">TL;DR &ndash; Key Takeaways</p>
+                <ul class="text-blue-700 mt-2 space-y-1.5 text-sm">
+                    <li><strong>Expected Result Date:</strong> Second week of January 2027 (Tentative per A.Y. 2026-27 Academic Calendar)</li>
+                    <li><strong>Theory Exam Window:</strong> November 17 to December 9, 2026</li>
+                    <li><strong>Official Result Portal:</strong> <a href="https://msbte.ac.in" target="_blank" rel="noopener noreferrer" class="underline font-bold">msbte.ac.in</a></li>
+                    <li><strong>Login Credentials:</strong> Seat Number or Enrollment Number</li>
+                </ul>
+            </div>
 
             <!-- AdSense Top In-Article Unit -->
             <div class="my-6">
@@ -454,21 +487,21 @@
 
             <!-- Section 1: Expected Date -->
             <section class="mb-8 bg-white rounded-2xl border border-gray-200 p-5 sm:p-7 shadow-sm">
-                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 font-display mb-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 font-display mb-4 border-b-2 border-blue-500 inline-block pb-1">
                     MSBTE Winter 2026 Result: Expected Date
                 </h2>
                 <p class="text-gray-700 leading-relaxed mb-4">
                     Are you waiting for your <strong>MSBTE Winter 2026 result</strong>? The Maharashtra State Board of Technical Education (MSBTE) is <strong>tentatively scheduled to declare the Winter 2026 diploma exam results in the second week of January 2027</strong>, according to the A.Y. 2026-27 Academic Calendar.
                 </p>
-                <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-sm text-amber-900">
-                    <strong>Important Note:</strong> This date is tentative. Boards can revise result declaration dates depending on answer-sheet evaluation and moderation timelines, so always verify final notices on the official portal <a href="https://msbte.ac.in" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-amber-950">msbte.ac.in</a>.
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-r-xl text-sm text-yellow-800">
+                    <strong>Important Note:</strong> This date is tentative. Boards can revise result declaration dates depending on answer-sheet evaluation and moderation timelines, so always verify final notices on the official portal <a href="https://msbte.ac.in" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-yellow-900">msbte.ac.in</a>.
                 </div>
             </section>
 
             <!-- Official WhatsApp Alert Banner -->
             <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                    <h3 class="text-base sm:text-lg font-bold text-blue-950 font-display">Get Instant Winter 2026 Result Alert on WhatsApp</h3>
+                    <h3 class="text-base sm:text-lg font-bold text-blue-900 font-display">Get Instant Winter 2026 Result Alert on WhatsApp</h3>
                     <p class="text-sm text-blue-800 mt-1">Follow the official MNI WhatsApp Channel to get direct result links the moment MSBTE goes live.</p>
                 </div>
                 <a href="https://whatsapp.com/channel/0029Vap8lWS3QxRxxdmaSR36" target="_blank" rel="noopener noreferrer"
@@ -479,7 +512,7 @@
 
             <!-- Section 2: Quick Overview Table -->
             <section class="mb-8">
-                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 font-display mb-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 font-display mb-4 border-b-2 border-purple-500 inline-block pb-1">
                     MSBTE Winter 2026 Result: Quick Overview
                 </h2>
                 <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
@@ -491,31 +524,31 @@
                             </tr>
                         </thead>
                         <tbody class="text-gray-800 text-sm sm:text-base">
-                            <tr class="bg-white">
+                            <tr class="bg-white hover:bg-gray-50">
                                 <td class="font-semibold text-gray-700 w-2/5">Board name</td>
                                 <td>Maharashtra State Board of Technical Education (MSBTE)</td>
                             </tr>
-                            <tr class="bg-gray-50">
-                                <td class="font-semibold text-gray-700">Exam name</td>
+                            <tr class="bg-blue-50 hover:bg-blue-100">
+                                <td class="font-semibold text-gray-800">Exam name</td>
                                 <td>MSBTE Winter 2026 Diploma Exams</td>
                             </tr>
-                            <tr class="bg-white">
+                            <tr class="bg-white hover:bg-gray-50">
                                 <td class="font-semibold text-gray-700">Theory exam dates</td>
                                 <td>November 17 to December 9, 2026</td>
                             </tr>
-                            <tr class="bg-blue-50">
+                            <tr class="bg-blue-50 hover:bg-blue-100">
                                 <td class="font-semibold text-blue-900">Expected result date</td>
-                                <td class="font-bold text-blue-800">Second week of January 2027 (tentative)</td>
+                                <td class="font-bold text-blue-700">Second week of January 2027 (tentative)</td>
                             </tr>
-                            <tr class="bg-white">
+                            <tr class="bg-white hover:bg-gray-50">
                                 <td class="font-semibold text-gray-700">Result mode</td>
                                 <td>Online</td>
                             </tr>
-                            <tr class="bg-gray-50">
-                                <td class="font-semibold text-gray-700">Login details needed</td>
+                            <tr class="bg-blue-50 hover:bg-blue-100">
+                                <td class="font-semibold text-gray-800">Login details needed</td>
                                 <td>Seat number / enrollment number</td>
                             </tr>
-                            <tr class="bg-white">
+                            <tr class="bg-white hover:bg-gray-50">
                                 <td class="font-semibold text-gray-700">Official website</td>
                                 <td><a href="https://msbte.ac.in" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold underline hover:text-blue-800">msbte.ac.in</a></td>
                             </tr>
@@ -526,7 +559,7 @@
 
             <!-- Section 3: Exam Schedule -->
             <section class="mb-8 bg-white rounded-2xl border border-gray-200 p-5 sm:p-7 shadow-sm">
-                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 font-display mb-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 font-display mb-4 border-b-2 border-indigo-500 inline-block pb-1">
                     MSBTE Winter 2026 Exam Schedule
                 </h2>
                 <p class="text-gray-700 leading-relaxed mb-4">
@@ -546,7 +579,7 @@
 
             <!-- Section 4: How to Check Result Online -->
             <section class="mb-8 bg-white rounded-2xl border border-gray-200 p-5 sm:p-7 shadow-sm">
-                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 font-display mb-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 font-display mb-4 border-b-2 border-green-500 inline-block pb-1">
                     How to Check MSBTE Winter 2026 Result Online
                 </h2>
                 <p class="text-gray-700 mb-4">Once the Winter 2026 result is released online, follow these simple steps:</p>
@@ -590,7 +623,7 @@
 
             <!-- Section 5: What to Check on Result -->
             <section class="mb-8 bg-white rounded-2xl border border-gray-200 p-5 sm:p-7 shadow-sm">
-                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 font-display mb-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 font-display mb-4 border-b-2 border-blue-500 inline-block pb-1">
                     What to Check on Your MSBTE Result
                 </h2>
                 <p class="text-gray-700 mb-4">After the online scorecard opens, carefully verify every detail listed below:</p>
@@ -624,7 +657,7 @@
             <!-- Section 6 & 7: Why Delayed + Official Updates -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                 <section class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 font-display mb-3">
+                    <h2 class="text-lg sm:text-xl font-bold text-gray-800 font-display mb-3 border-b-2 border-yellow-500 inline-block pb-1">
                         Why the MSBTE Result May Be Delayed
                     </h2>
                     <p class="text-sm text-gray-700 mb-3">
@@ -639,7 +672,7 @@
                 </section>
 
                 <section class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 font-display mb-3">
+                    <h2 class="text-lg sm:text-xl font-bold text-gray-800 font-display mb-3 border-b-2 border-indigo-500 inline-block pb-1">
                         Where to Get Official Updates
                     </h2>
                     <ul class="space-y-2.5 text-sm text-gray-700 mb-3">
@@ -655,7 +688,7 @@
 
             <!-- Section 8: FAQs -->
             <section class="mb-8">
-                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 font-display mb-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 font-display mb-4 border-b-2 border-blue-500 inline-block pb-1">
                     Frequently Asked Questions (FAQs)
                 </h2>
                 <div class="space-y-3">
@@ -723,7 +756,7 @@
 
             <!-- Section 9: Final Words & Disclaimer -->
             <section class="mb-8 bg-white rounded-2xl border border-gray-200 p-5 sm:p-7 shadow-sm">
-                <h2 class="text-xl sm:text-2xl font-bold text-gray-900 font-display mb-3">Final Words</h2>
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 font-display mb-3 border-b-2 border-purple-500 inline-block pb-1">Final Words</h2>
                 <p class="text-gray-700 leading-relaxed mb-4">
                     The <strong>MSBTE Winter 2026 result</strong> is tentatively expected in the <strong>second week of January 2027</strong>, after the theory exams conclude on December 9, 2026. Keep your seat number handy, check <a href="https://msbte.ac.in" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold underline">msbte.ac.in</a> for the official declaration, and bookmark this page for live result-day updates.
                 </p>
@@ -734,7 +767,7 @@
 
             <!-- Internal Resource Hub -->
             <section class="mb-10">
-                <h2 class="text-lg sm:text-xl font-bold text-gray-900 font-display mb-4">Helpful MSBTE Study &amp; Exam Resources</h2>
+                <h2 class="text-lg sm:text-xl font-bold text-gray-800 font-display mb-4 border-b-2 border-blue-500 inline-block pb-1">Helpful MSBTE Study &amp; Exam Resources</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
                     <a href="/notes/" class="p-3.5 bg-white rounded-xl border border-gray-200 shadow-sm hover:border-blue-500 transition flex flex-col justify-between">
                         <span class="font-bold text-gray-900">Free MSBTE Notes PDF</span>
@@ -784,7 +817,7 @@
 
             <!-- Related Articles -->
             <section id="related-blogs" class="mt-12 w-full overflow-hidden">
-                <h2 class="text-2xl font-bold text-gray-900 font-display mb-6 text-center">More MSBTE Updates &amp; Guides</h2>
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-600 font-display mb-6 text-center">More Tips &amp; Resources</h2>
                 <div id="relatedContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     <a href="/blog/msbte-winter-2026-exam-timetable-final" class="block bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition overflow-hidden">
                         <img src="/resourse/blog-resourse/msbte-winter-2026-exam-timetable-final.png" alt="MSBTE Winter 2026 Final Timetable" class="w-full object-cover" style="aspect-ratio: 16 / 9;" loading="lazy">
@@ -806,11 +839,11 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-blue-600 text-white mt-12 py-10">
+    <footer class="bg-blue-600 text-white mt-16 py-10">
         <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
             <div>
                 <h3 class="text-xl font-semibold mb-4">About Us</h3>
-                <p class="text-sm text-blue-100">We provide free and verified study materials, previous year papers, model answers, and academic updates for MSBTE diploma engineering students across Maharashtra.</p>
+                <p class="text-sm">We provide free and premium study materials, notes, and guidance for MSBTE diploma engineering students across all departments.</p>
             </div>
             <div>
                 <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
@@ -824,13 +857,18 @@
                 </ul>
             </div>
             <div>
-                <h3 class="text-xl font-semibold mb-4">Contact &amp; Community</h3>
+                <h3 class="text-xl font-semibold mb-4">Contact</h3>
                 <p class="text-sm mb-2">info.mraaglave@gmail.com</p>
                 <p class="text-sm mb-4">+91 70832 36221</p>
-                <a href="https://whatsapp.com/channel/0029Vap8lWS3QxRxxdmaSR36" target="_blank" rel="noopener noreferrer" class="inline-block bg-white text-blue-600 px-4 py-2 rounded-full font-semibold hover:bg-gray-100 text-sm">Follow MNI Channel</a>
+                <a href="https://whatsapp.com/channel/0029Vap8lWS3QxRxxdmaSR36" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 bg-white text-blue-600 px-4 py-2 rounded-full font-semibold hover:bg-gray-100 text-sm">Join WhatsApp Community</a>
             </div>
         </div>
-        <div class="text-center mt-10 text-sm text-blue-100 border-t border-blue-500 pt-6">
+        <div class="text-center mt-10 text-sm text-blue-100">
+            <div class="flex justify-center mt-6 mb-4">
+                <a href="https://www.producthunt.com/products/msbte-notes-info/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-msbte&#0045;notes&#0045;info" target="_blank" rel="noopener noreferrer">
+                    <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1131454&theme=light" alt="MSBTE Notes &amp; Info | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" loading="lazy" />
+                </a>
+            </div>
             &copy; 2026 MSBTE Notes &amp; Info. All rights reserved.
         </div>
     </footer>
