@@ -5,13 +5,29 @@
     <link>https://msbtenotes-info.netlify.app</link>
     <description>Latest updates, scholarship guides, and academic news for MSBTE students.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Sep 2026 13:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 20:30:00 +0530</lastBuildDate>
     <atom:link href="https://msbtenotes-info.netlify.app/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://msbtenotes-info.netlify.app/resourse/favicon-32x32.png</url>
       <title>MSBTE Notes &amp; Info</title>
       <link>https://msbtenotes-info.netlify.app</link>
     </image>
+    <item>
+      <title>When Will MSBTE Winter 2026 Result Be Declared? Date, Steps &amp; Latest Update</title>
+      <link>https://msbtenotes-info.netlify.app/Blog/msbte-winter-2026-result-date.html</link>
+      <description>MSBTE Winter 2026 result is expected in the second week of January 2027. Check the tentative date, exam schedule, and how to download your result online.</description>
+      <pubDate>Fri, 04 Dec 2026 20:30:00 +0530</pubDate>
+      <dc:creator>MSBTE Notes &amp; Info Team</dc:creator>
+      <guid isPermaLink="true">https://msbtenotes-info.netlify.app/Blog/msbte-winter-2026-result-date.html</guid>
+      <category>MSBTE Winter 2026 Result</category>
+      <category>MSBTE Result Date</category>
+      <category>MSBTE Diploma Result</category>
+      <media:content url="https://msbtenotes-info.netlify.app/resourse/blog-resourse/msbte-winter-2026-result-date.png" medium="image" type="image/png">
+        <media:title type="plain">MSBTE Winter 2026 Result Date</media:title>
+        <media:description type="plain">MSBTE Winter 2026 Result Date expected in second week of January 2027</media:description>
+      </media:content>
+      <enclosure url="https://msbtenotes-info.netlify.app/resourse/blog-resourse/msbte-winter-2026-result-date.png" type="image/png" length="0" />
+    </item>
     <item>
       <title>MSBTE Winter 2026 FINAL Theory Exam Timetable Declared | All Diploma Branches</title>
       <link>https://msbtenotes-info.netlify.app/Blog/msbte-winter-2026-exam-timetable-final.html</link>

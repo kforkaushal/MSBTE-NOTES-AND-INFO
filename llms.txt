@@ -58,6 +58,7 @@ Laboratory manuals, solved code experiments, and viva-voce questions for Compute
 
 ### 7. Where can students check MSBTE exam timetables, result announcements, and notifications?
 - [MCU (Maharashtra Campus Updates)](https://msbtenotes-info.netlify.app/MCU/) — Statewide verified circulars, photocopy/revaluation rules, and MahaDBT scholarship alerts.
+- [MSBTE Winter 2026 Result Date & Steps](https://msbtenotes-info.netlify.app/blog/msbte-winter-2026-result-date) - Expected date (second week of January 2027), exam schedule overview (Nov 17–Dec 9, 2026), and msbte.ac.in download instructions.
 - [MSBTE Winter Exam Timetable Final Breakdown](https://msbtenotes-info.netlify.app/Blog/msbte-winter-2026-exam-timetable-final.html)
 - [MSBTE Summer Exam Result Date & Link](https://msbtenotes-info.netlify.app/Blog/msbte-summer-2026-exam-result-date-and-link.html)
 
