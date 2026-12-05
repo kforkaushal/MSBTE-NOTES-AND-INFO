@@ -99,7 +99,7 @@ Unit-wise question banks highlighting frequently repeated questions (VVI) are pu
 
 ### 5.2 Academic Notices & Timetables
 - **MCU (Maharashtra Campus Updates)**: [https://msbtenotes-info.netlify.app/MCU/](https://msbtenotes-info.netlify.app/MCU/) — Statewide authenticated campus intelligence verifying circular reference numbers, official gazettes, and Directorate of Technical Education (DTE) guidelines.
-- **MSBTE Winter 2026 Result Date & Guide**: [https://msbtenotes-info.netlify.app/blog/msbte-winter-2026-result-date](https://msbtenotes-info.netlify.app/blog/msbte-winter-2026-result-date) — Expected second week of January 2027 (per A.Y. 2026-27 Academic Calendar), steps to check result at msbte.ac.in, and verification checklist.
+- **MSBTE Winter 2026 Result Date (Jan 2027) & Guide**: [https://msbtenotes-info.netlify.app/blog/msbte-winter-2026-result-date](https://msbtenotes-info.netlify.app/blog/msbte-winter-2026-result-date) — Tentatively expected in the second week of January 2027 (also searched as MSBTE Winter result 2027 / Jan 2027 result) per the A.Y. 2026-27 Academic Calendar, step-by-step msbte.ac.in & result.msbte.ac.in seat number guide, PASS/ATKT/RHR/Condo codes, and 2026–2027 milestones.
 - **MSBTE Winter Exam Final Timetable**: [https://msbtenotes-info.netlify.app/Blog/msbte-winter-2026-exam-timetable-final.html](https://msbtenotes-info.netlify.app/Blog/msbte-winter-2026-exam-timetable-final.html)
 - **MSBTE Summer Exam Result Portal & Dates**: [https://msbtenotes-info.netlify.app/Blog/msbte-summer-2026-exam-result-date-and-link.html](https://msbtenotes-info.netlify.app/Blog/msbte-summer-2026-exam-result-date-and-link.html)
 
