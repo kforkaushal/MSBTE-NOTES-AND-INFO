@@ -5,13 +5,29 @@
     <link>https://msbtenotes-info.netlify.app</link>
     <description>Latest updates, scholarship guides, and academic news for MSBTE students.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 13:45:00 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 14:30:00 +0530</lastBuildDate>
     <atom:link href="https://msbtenotes-info.netlify.app/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://msbtenotes-info.netlify.app/resourse/favicon-32x32.png</url>
       <title>MSBTE Notes &amp; Info</title>
       <link>https://msbtenotes-info.netlify.app</link>
     </image>
+    <item>
+      <title>MSBTE K-Scheme Passing &amp; ATKT Rules (2026-27): Official Criteria &amp; Proof</title>
+      <link>https://msbtenotes-info.netlify.app/Blog/msbte-k-scheme-passing-marks-atkt-rules.html</link>
+      <description>Verified MSBTE K-Scheme passing marks (40/100 FA-TH + SA-TH combined rule), FA-PR detention, SLA repeat rule, RG-4 ATKT backlog limits, grace marks &amp; official proof links.</description>
+      <pubDate>Sat, 05 Dec 2026 14:30:00 +0530</pubDate>
+      <dc:creator>MSBTE Notes &amp; Info Team</dc:creator>
+      <guid isPermaLink="true">https://msbtenotes-info.netlify.app/Blog/msbte-k-scheme-passing-marks-atkt-rules.html</guid>
+      <category>MSBTE K-Scheme Passing Marks</category>
+      <category>MSBTE ATKT Rules</category>
+      <category>MSBTE Examination Regulations</category>
+      <media:content url="https://msbtenotes-info.netlify.app/resourse/blog-resourse/msbte-k-scheme-passing-marks-atkt-rules.png" medium="image" type="image/png">
+        <media:title type="plain">MSBTE K-Scheme Passing and ATKT Rules 2026-27</media:title>
+        <media:description type="plain">Official proof-backed guide to MSBTE K-Scheme passing marks and ATKT limits</media:description>
+      </media:content>
+      <enclosure url="https://msbtenotes-info.netlify.app/resourse/blog-resourse/msbte-k-scheme-passing-marks-atkt-rules.png" type="image/png" length="0" />
+    </item>
     <item>
       <title>When Will MSBTE Winter 2026 Result Be Declared? Jan 2027 Date &amp; Steps</title>
       <link>https://msbtenotes-info.netlify.app/Blog/msbte-winter-2026-result-date.html</link>

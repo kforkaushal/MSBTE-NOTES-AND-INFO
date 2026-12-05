@@ -48,7 +48,8 @@ Students can download free, branch-wise, and semester-wise notes in PDF format d
 
 ### 5. What is the difference between MSBTE I-Scheme and K-Scheme?
 - **I-Scheme (Introduced 2017)**: Emphasized theoretical foundations with traditional 28-mark passing out of 70 marks, standard lab assignments, and end-semester theory exams.
-- **K-Scheme (Introduced 2023–2024)**: NEP-2020 aligned outcome-based curriculum emphasizing hands-on practical skills, continuous progressive assessment, updated industry technologies (AI/ML, Cloud, IoT, Python), revised subject codes, and micro-projects.
+- **K-Scheme (Introduced 2023–2024)**: NEP-2020 aligned outcome-based curriculum emphasizing hands-on practical skills, relaxed combined theory passing (`FA-TH` 30 + `SA-TH` 70 >= 40/100, confirmed by MSBTE's 11-06-2025 note), `FA-PR`/`SA-PR`/`SLA` separate 40% passing floors, updated industry technologies (AI/ML, Cloud, IoT, Python), revised subject codes, and micro-projects.
+- [MSBTE K-Scheme Passing & ATKT Rules (2026-27) With Proof](https://msbtenotes-info.netlify.app/blog/msbte-k-scheme-passing-marks-atkt-rules) — Official breakdown of 40/100 theory rule, FA-PR detention, SLA resubmission, RG-4 backlog caps (max 4 failed subjects), grace marks & CON.
 - Complete curriculum comparison: [Syllabus Directory](https://msbtenotes-info.netlify.app/scheme/k-scheme.html)
 
 ### 6. Where can students download MSBTE Lab Manuals & Practical Solutions?
