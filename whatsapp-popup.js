@@ -1,7 +1,83 @@
 (function () {
-    if (document.getElementById('whatsappPopup') || document.getElementById('questionBankPopup')) return;
+    if (document.getElementById('whatsappPopup') || document.getElementById('questionBankPopup') || document.getElementById('academiaAppPopup')) return;
+
+    const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.elevenelevenstudios.academia';
 
     const popupHTML = `
+    <!-- POPUP 0: Official Academia Android App Launch -->
+    <div id="academiaAppPopup"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 hidden transition-opacity duration-300 opacity-0"
+        style="z-index: 99999; position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem;">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full mx-auto text-center transform transition-all scale-95 relative"
+            style="background: #ffffff; border-radius: 1.25rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3); max-width: 24rem; width: 100%; max-height: 92vh; overflow-y: auto; text-align: center; position: relative; border: 1px solid #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+            <!-- Deep Royal Blue App Showcase Header -->
+            <div style="background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #4338ca 100%); padding: 1.35rem 1.25rem 1.15rem; position: relative; color: #ffffff; border-radius: 1.2rem 1.2rem 0 0;">
+                <button id="closeAppPopupBtn" aria-label="Close popup"
+                    style="position: absolute; top: 0.65rem; right: 0.7rem; background: rgba(255, 255, 255, 0.16); border: none; color: #ffffff; font-size: 1.35rem; line-height: 1; width: 2rem; height: 2rem; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.28)'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.16)'">
+                    &times;
+                </button>
+
+                <div style="display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; font-weight: 700; font-size: 0.68rem; padding: 0.2rem 0.65rem; border-radius: 9999px; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                    <span>📱</span> Official Android App • Free
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: center; gap: 0.85rem; text-align: left; max-width: 19.5rem; margin: 0 auto;">
+                    <img src="/resourse/academia-app-icon.png" alt="Academia App Icon" width="60" height="60"
+                        style="width: 3.75rem; height: 3.75rem; border-radius: 0.9rem; background: #ffffff; padding: 0.15rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); flex-shrink: 0; object-fit: cover;" />
+                    <div>
+                        <h3 style="font-size: 1.25rem; font-weight: 800; color: #ffffff; margin: 0; line-height: 1.2; letter-spacing: -0.01em;">
+                            Academia App
+                        </h3>
+                        <p style="font-size: 0.76rem; color: #dbeafe; font-weight: 600; margin: 0.15rem 0 0 0;">
+                            Powered by MSBTE Notes &amp; Info
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- White Card Body -->
+            <div style="padding: 1.15rem 1.35rem 1.35rem;">
+                <p style="color: #111827; font-weight: 800; font-size: 0.98rem; margin: 0 0 0.35rem 0; line-height: 1.35;">
+                    Practice. Learn. Score higher.
+                </p>
+                <p style="color: #4b5563; font-size: 0.82rem; line-height: 1.48; margin: 0 0 0.85rem 0;">
+                    Open curated MSBTE K-Scheme &amp; I-Scheme notes, 300+ subjects, PYQs, model answers, and mock tests in one tap.
+                </p>
+
+                <!-- Feature Pills -->
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin-bottom: 1rem;">
+                    <span style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 0.71rem; font-weight: 700; padding: 0.22rem 0.55rem; border-radius: 9999px;">📚 300+ Notes</span>
+                    <span style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 0.71rem; font-weight: 700; padding: 0.22rem 0.55rem; border-radius: 9999px;">📝 Mock Tests</span>
+                    <span style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 0.71rem; font-weight: 700; padding: 0.22rem 0.55rem; border-radius: 9999px;">📄 Exam Patterns</span>
+                </div>
+
+                <!-- Actions -->
+                <div style="display: flex; flex-direction: column; gap: 0.55rem;">
+                    <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer"
+                        id="installAcademiaAppBtn"
+                        style="display: flex; align-items: center; justify-content: center; gap: 0.55rem; width: 100%; background: #1d4ed8; background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%); color: #ffffff; font-weight: 700; font-size: 0.92rem; padding: 0.8rem 1rem; border-radius: 0.75rem; text-decoration: none; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); transition: all 0.2s;"
+                        onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 8px 20px rgba(37, 99, 235, 0.45)'"
+                        onmouseout="this.style.transform='none'; this.style.boxShadow='0 6px 16px rgba(37, 99, 235, 0.35)'">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 1.05rem; height: 1.05rem; fill: #ffffff; flex-shrink: 0;" aria-hidden="true">
+                            <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
+                        </svg>
+                        <span>Download on Google Play</span>
+                    </a>
+
+                    <button id="alreadyInstalledAppBtn"
+                        style="width: 100%; background: #f8fafc; color: #4b5563; font-weight: 600; font-size: 0.82rem; padding: 0.62rem 1rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; cursor: pointer; transition: all 0.2s;"
+                        onmouseover="this.style.backgroundColor='#e2e8f0'; this.style.color='#111827'"
+                        onmouseout="this.style.backgroundColor='#f8fafc'; this.style.color='#4b5563'">
+                        Already installed / Maybe later
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- POPUP 1: Official MNI Community Channel -->
     <div id="whatsappPopup"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 hidden transition-opacity duration-300 opacity-0"
@@ -149,8 +225,13 @@
     div.innerHTML = popupHTML;
     document.body.appendChild(div);
 
+    const appPopup = document.getElementById('academiaAppPopup');
     const communityPopup = document.getElementById('whatsappPopup');
     const qbPopup = document.getElementById('questionBankPopup');
+
+    const installAppBtn = document.getElementById('installAcademiaAppBtn');
+    const alreadyAppBtn = document.getElementById('alreadyInstalledAppBtn');
+    const closeAppBtn = document.getElementById('closeAppPopupBtn');
 
     const followBtn = document.getElementById('followWhatsappBtn');
     const alreadyBtn = document.getElementById('alreadyFollowedBtn');
@@ -201,6 +282,35 @@
             if (typeof onClosed === 'function') onClosed();
         }, 300);
     }
+
+    // --- POPUP 0: Academia App Event Listeners ---
+    if (installAppBtn) {
+        installAppBtn.addEventListener('click', () => {
+            localStorage.setItem('mniAcademiaAppInstalled', 'true');
+            closeModal(appPopup, triggerNextAfterApp);
+        });
+    }
+
+    if (alreadyAppBtn) {
+        alreadyAppBtn.addEventListener('click', () => {
+            localStorage.setItem('mniAcademiaAppLastDismissed', Date.now().toString());
+            closeModal(appPopup, triggerNextAfterApp);
+        });
+    }
+
+    if (closeAppBtn) {
+        closeAppBtn.addEventListener('click', () => {
+            localStorage.setItem('mniAcademiaAppLastDismissed', Date.now().toString());
+            closeModal(appPopup, triggerNextAfterApp);
+        });
+    }
+
+    appPopup.addEventListener('click', (e) => {
+        if (e.target === appPopup) {
+            localStorage.setItem('mniAcademiaAppLastDismissed', Date.now().toString());
+            closeModal(appPopup, triggerNextAfterApp);
+        }
+    });
 
     // --- POPUP 1: Community Event Listeners ---
     if (followBtn) {
@@ -263,7 +373,10 @@
     // Global Escape Key Handler
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            if (communityPopup && communityPopup.style.display === 'flex') {
+            if (appPopup && appPopup.style.display === 'flex') {
+                localStorage.setItem('mniAcademiaAppLastDismissed', Date.now().toString());
+                closeModal(appPopup, triggerNextAfterApp);
+            } else if (communityPopup && communityPopup.style.display === 'flex') {
                 localStorage.setItem('mniCommunityPopupLastDismissed', Date.now().toString());
                 closeModal(communityPopup, triggerQbIfEligible);
             } else if (qbPopup && qbPopup.style.display === 'flex') {
@@ -277,6 +390,10 @@
     const now = Date.now();
     const twentyFourHours = 24 * 60 * 60 * 1000;
 
+    const isAppInstalled = localStorage.getItem('mniAcademiaAppInstalled') === 'true';
+    const lastAppDismissed = localStorage.getItem('mniAcademiaAppLastDismissed');
+    const canShowApp = !isAppInstalled && (!lastAppDismissed || (now - parseInt(lastAppDismissed, 10)) > twentyFourHours);
+
     const isCommunityFollowed = localStorage.getItem('mniCommunityPopupFollowed') === 'true';
     const lastCommunityDismissed = localStorage.getItem('mniCommunityPopupLastDismissed');
     const canShowCommunity = !isCommunityFollowed && (!lastCommunityDismissed || (now - parseInt(lastCommunityDismissed, 10)) > twentyFourHours);
@@ -284,6 +401,18 @@
     const isQbContacted = localStorage.getItem('msbteQuestionBankContacted') === 'true';
     const lastQbDismissed = localStorage.getItem('msbteQuestionBankPopupLastShown');
     const canShowQb = !isQbContacted && (!lastQbDismissed || (now - parseInt(lastQbDismissed, 10)) > twentyFourHours);
+
+    function triggerNextAfterApp() {
+        if (canShowCommunity) {
+            setTimeout(() => {
+                openModal(communityPopup);
+            }, 12000);
+        } else if (canShowQb) {
+            setTimeout(() => {
+                openModal(qbPopup);
+            }, 12000);
+        }
+    }
 
     function triggerQbIfEligible() {
         if (canShowQb) {
@@ -293,8 +422,13 @@
         }
     }
 
-    if (canShowCommunity) {
-        // Show community popup first after initial page load
+    if (canShowApp) {
+        // Show Official Academia Android App Promo first
+        setTimeout(() => {
+            openModal(appPopup);
+        }, 2200);
+    } else if (canShowCommunity) {
+        // App popup already handled, show community popup next
         setTimeout(() => {
             openModal(communityPopup);
         }, 2200);
