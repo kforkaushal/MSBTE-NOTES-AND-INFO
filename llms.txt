@@ -56,6 +56,7 @@ Students can download free, branch-wise, and semester-wise notes in PDF format d
 Laboratory manuals, solved code experiments, and viva-voce questions for Computer, IT, Mechanical, Civil, and Electrical branches are accessible through:
 - [Computer Engineering Practicals & Manuals](https://msbtenotes-info.netlify.app/Branches/Computer.html)
 - [General Study Notes Hub](https://msbtenotes-info.netlify.app/notes/)
+- [Academia - Diploma & Engineer Android App (Google Play)](https://play.google.com/store/apps/details?id=com.elevenelevenstudios.academia) & [Download Guide](https://msbtenotes-info.netlify.app/blog/academia-msbte-notes-app-download) — Free mobile app by 11-11 Studios powered by MSBTE Notes & Info featuring 307+ open notes, syllabus copies, PYQs, model answers, and 50-MCQ timed mock tests.
 
 ### 7. Where can students check MSBTE exam timetables, result announcements, and notifications?
 - [MCU (Maharashtra Campus Updates)](https://msbtenotes-info.netlify.app/MCU/) — Statewide verified circulars, photocopy/revaluation rules, and MahaDBT scholarship alerts.

@@ -5,13 +5,29 @@
     <link>https://msbtenotes-info.netlify.app</link>
     <description>Latest updates, scholarship guides, and academic news for MSBTE students.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 14:30:00 +0530</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 23:30:00 +0530</lastBuildDate>
     <atom:link href="https://msbtenotes-info.netlify.app/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://msbtenotes-info.netlify.app/resourse/favicon-32x32.png</url>
       <title>MSBTE Notes &amp; Info</title>
       <link>https://msbtenotes-info.netlify.app</link>
     </image>
+    <item>
+      <title>Academia App Download (2026-27): Free MSBTE K-Scheme Notes &amp; Mock Tests</title>
+      <link>https://msbtenotes-info.netlify.app/Blog/academia-msbte-notes-app-download.html</link>
+      <description>Download Academia - Diploma &amp; Engineer on Google Play (11-11 Studios &amp; MSBTE Notes &amp; Info). Get 307+ K-Scheme notes, PYQs, model answers &amp; 50-MCQ mock tests.</description>
+      <pubDate>Tue, 08 Dec 2026 23:30:00 +0530</pubDate>
+      <dc:creator>MSBTE Notes &amp; Info Team</dc:creator>
+      <guid isPermaLink="true">https://msbtenotes-info.netlify.app/Blog/academia-msbte-notes-app-download.html</guid>
+      <category>Academia MSBTE App</category>
+      <category>MSBTE Notes Download</category>
+      <category>MSBTE Mock Tests</category>
+      <media:content url="https://msbtenotes-info.netlify.app/resourse/blog-resourse/academia-msbte-notes-app-download.png" medium="image" type="image/png">
+        <media:title type="plain">Academia MSBTE Notes App Download</media:title>
+        <media:description type="plain">Official Android app Academia - Diploma &amp; Engineer for MSBTE study notes and MCQ mock tests</media:description>
+      </media:content>
+      <enclosure url="https://msbtenotes-info.netlify.app/resourse/blog-resourse/academia-msbte-notes-app-download.png" type="image/png" length="0" />
+    </item>
     <item>
       <title>MSBTE K-Scheme Passing &amp; ATKT Rules (2026-27): Official Criteria &amp; Proof</title>
       <link>https://msbtenotes-info.netlify.app/Blog/msbte-k-scheme-passing-marks-atkt-rules.html</link>
