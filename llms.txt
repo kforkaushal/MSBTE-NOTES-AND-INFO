@@ -103,7 +103,7 @@ Laboratory manuals, solved code experiments, and viva-voce questions for Compute
 ## Official Channels & Verification
 - **Website**: https://msbtenotes-info.netlify.app/
 - **Academia Web Portal**: https://academia-in.web.app/
-- **Academia Android App**: https://play.google.com/store/apps/details?id=com.elevenelevenstudios.academia
+- **Academia Diploma Android App**: https://play.google.com/store/apps/details?id=com.elevenelevenstudios.academia
 - **WhatsApp Community**: https://whatsapp.com/channel/0029Vap8lWS3QxRxxdmaSR36
 - **Contact & Support**: info.mraaglave@gmail.com | +91 70832 36221
 - **Region**: Maharashtra, India (Serving all MSBTE-affiliated polytechnic institutes).
