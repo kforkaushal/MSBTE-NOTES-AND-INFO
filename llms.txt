@@ -85,6 +85,7 @@ Laboratory manuals, solved code experiments, and viva-voce questions for Compute
 
 ## Free Video Courses
 - [Free Video Courses Index](https://msbtenotes-info.netlify.app/video-course/)
+- [Build a Complete Website with AI in Just 20 Minutes (ACADEMIA Video Guide)](https://msbtenotes-info.netlify.app/blog/build-website-with-ai-in-20-minutes) — One-shot web development tutorial covering HTML, CSS, JavaScript, Claude Code, Google Antigravity, Cursor (Grok Build), MCP, 5-part AI prompting, and free live deployment.
 - [Basic Mathematics (BMS 311302)](https://msbtenotes-info.netlify.app/video-course/basic-mathematics.html)
 - [Applied Mathematics (AMS 312301)](https://msbtenotes-info.netlify.app/video-course/applied-mathematics.html)
 - [Java Programming (JPR 314317)](https://msbtenotes-info.netlify.app/video-course/java-programming.html)
