@@ -8,7 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const categoryFilter = document.getElementById("categoryFilter");
     const regionFilter = document.getElementById("regionFilter");
     const sortFilter = document.getElementById("sortFilter");
-    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const perPageSelect = document.getElementById("perPageSelect");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const clearAllFiltersBtn = document.getElementById("clearAllFiltersBtn");
+    const noResultsResetBtn = document.getElementById("noResultsResetBtn");
+    const paginationContainer = document.getElementById("paginationContainer");
+    const paginationSummary = document.getElementById("paginationSummary");
+    const paginationControls = document.getElementById("paginationControls");
+    const listingSection = document.getElementById("jobsListingSection");
     const resultsCount = document.getElementById("resultsCount");
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const mobileNav = document.getElementById("mobileNav");
@@ -21,9 +28,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let allJobs = [];
     let filteredJobs = [];
-    let jobsPerPage = 12;
-    let jobsDisplayed = 0;
+    let jobsPerPage = perPageSelect ? parseInt(perPageSelect.value, 10) || 12 : 12;
+    let currentPage = 1;
+    let searchTimer = null;
     let bookmarkedJobs = {};
+
+    // Read initial ?page= and ?q= cleanly if provided
+    try {
+        const initParams = new URLSearchParams(window.location.search);
+        const initQ = initParams.get('q');
+        const initP = parseInt(initParams.get('page'), 10);
+        if (initQ && searchInput) searchInput.value = initQ;
+        if (!isNaN(initP) && initP > 0) currentPage = initP;
+    } catch (e) { }
 
     function escHtml(str) {
         return String(str || '')
@@ -31,6 +48,46 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;');
+    }
+
+    function buildSearchIndex(list) {
+        const indiaRegex = /\b(?:india|maharashtra|pune|mumbai|bengaluru|bangalore|hyderabad|chennai|noida|gurgaon|delhi|pan india)\b/i;
+        for (let i = 0; i < list.length; i++) {
+            const j = list[i];
+            const loc = j.location || '';
+            const deadlineMs = Date.parse(j.deadline);
+            const postedMs = Date.parse(j.posted);
+            j._searchText = [
+                j.title, j.company, j.location, j.category, j.type,
+                Array.isArray(j.tags) ? j.tags.join(' ') : ''
+            ].join(' ').toLowerCase();
+            j._isIndia = indiaRegex.test(loc);
+            j._isRemote = loc.toLowerCase().indexOf('remote') !== -1;
+            j._isCurated = !String(j.id || '').startsWith('s27-');
+            j._postedTs = isNaN(postedMs) ? 0 : postedMs;
+            j._deadlineTs = isNaN(deadlineMs) ? Number.MAX_SAFE_INTEGER : deadlineMs;
+        }
+        return list;
+    }
+
+    function smoothScrollToResults() {
+        const target = listingSection || grid;
+        if (!target) return;
+        const headerOffset = 84;
+        const y = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+
+    function syncUrlState() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const q = searchInput ? searchInput.value.trim() : '';
+            if (q) params.set('q', q); else params.delete('q');
+            if (currentPage > 1) params.set('page', String(currentPage)); else params.delete('page');
+            const qs = params.toString();
+            const nextUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+            window.history.replaceState(null, '', nextUrl);
+        } catch (e) { }
     }
 
     // --- Fetch Both Curated India Jobs & Official Summer 2027 Roles (non-Simplify) ---
@@ -51,9 +108,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Combine curated India/Diploma roles first, then 1,755 official Summer 2027 links
-            allJobs = [...curated, ...s27];
+            allJobs = buildSearchIndex([...curated, ...s27]);
             loadBookmarkedJobs();
-            applyFilters();
+            applyFilters(true);
         } catch (error) {
             console.error("Could not fetch jobs:", error);
             if (grid) {
@@ -62,35 +119,117 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function getPageItems(totalPages, page) {
+        const isSmall = window.innerWidth < 640;
+        const delta = isSmall ? 1 : 2;
+        const pages = [];
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= page - delta && i <= page + delta)) {
+                pages.push(i);
+            } else if (pages[pages.length - 1] !== '...') {
+                pages.push('...');
+            }
+        }
+        return pages;
+    }
+
+    function renderPagination(totalItems, totalPages, startIdx, endIdx) {
+        if (!paginationContainer || !paginationControls) return;
+        if (totalItems === 0 || totalPages <= 1) {
+            paginationContainer.classList.add('hidden');
+            paginationControls.innerHTML = '';
+            return;
+        }
+
+        paginationContainer.classList.remove('hidden');
+        if (paginationSummary) {
+            paginationSummary.textContent = `Page ${currentPage} of ${totalPages} \u2022 Showing ${startIdx + 1}\u2013${endIdx} of ${totalItems} roles`;
+        }
+
+        const frag = document.createDocumentFragment();
+        const mkBtn = (label, targetPage, isActive, isDisabled, ariaLabel) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = label;
+            if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+            btn.className = isActive
+                ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm mr-1 mb-1'
+                : isDisabled
+                    ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-gray-100 text-gray-400 cursor-not-allowed mr-1 mb-1'
+                    : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-gray-300 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition mr-1 mb-1';
+            if (isDisabled) btn.disabled = true;
+            if (!isDisabled && !isActive && targetPage !== null) {
+                btn.addEventListener('click', () => goToPage(targetPage));
+            }
+            return btn;
+        };
+
+        frag.appendChild(mkBtn('\u2190 Prev', currentPage - 1, false, currentPage <= 1, 'Previous page'));
+        getPageItems(totalPages, currentPage).forEach(item => {
+            if (item === '...') {
+                const span = document.createElement('span');
+                span.textContent = '...';
+                span.className = 'px-2 py-1.5 text-xs sm:text-sm text-gray-400 select-none mr-1 mb-1';
+                frag.appendChild(span);
+            } else {
+                frag.appendChild(mkBtn(String(item), item, item === currentPage, false, `Page ${item}`));
+            }
+        });
+        frag.appendChild(mkBtn('Next \u2192', currentPage + 1, false, currentPage >= totalPages, 'Next page'));
+
+        const topBtn = document.createElement('button');
+        topBtn.type = 'button';
+        topBtn.textContent = '\u2191 Top';
+        topBtn.setAttribute('aria-label', 'Scroll back to top of listings');
+        topBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 transition ml-1 mb-1';
+        topBtn.addEventListener('click', smoothScrollToResults);
+        frag.appendChild(topBtn);
+
+        paginationControls.innerHTML = '';
+        paginationControls.appendChild(frag);
+    }
+
+    function goToPage(page) {
+        const totalPages = Math.max(1, Math.ceil(filteredJobs.length / jobsPerPage));
+        currentPage = Math.min(Math.max(1, page), totalPages);
+        renderJobs();
+        syncUrlState();
+        smoothScrollToResults();
+    }
+
     // --- Rendering ---
     function renderJobs() {
         if (!grid) return;
-        const jobsToRender = filteredJobs.slice(0, jobsDisplayed);
+        const totalItems = filteredJobs.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / jobsPerPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * jobsPerPage;
+        const endIdx = Math.min(startIdx + jobsPerPage, totalItems);
+        const jobsToRender = filteredJobs.slice(startIdx, endIdx);
+
         grid.innerHTML = "";
 
         if (resultsCount) {
-            resultsCount.textContent = `Showing ${jobsToRender.length} of ${filteredJobs.length} verified opportunities`;
+            if (totalItems === 0) {
+                resultsCount.textContent = '0 verified opportunities found';
+            } else {
+                resultsCount.textContent = `Showing ${startIdx + 1}\u2013${endIdx} of ${totalItems} verified opportunities`;
+            }
         }
 
         if (jobsToRender.length === 0) {
             if (noResults) noResults.classList.remove('hidden');
         } else {
             if (noResults) noResults.classList.add('hidden');
-        }
-
-        jobsToRender.forEach(job => {
-            grid.appendChild(createJobCard(job));
-        });
-
-        if (loadMoreBtn) {
-            if (jobsDisplayed < filteredJobs.length) {
-                loadMoreBtn.classList.remove('hidden');
-                const remaining = filteredJobs.length - jobsDisplayed;
-                loadMoreBtn.textContent = `Load More (${Math.min(jobsPerPage, remaining)} of ${remaining} remaining)`;
-            } else {
-                loadMoreBtn.classList.add('hidden');
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < jobsToRender.length; i++) {
+                frag.appendChild(createJobCard(jobsToRender[i]));
             }
+            grid.appendChild(frag);
         }
+
+        renderPagination(totalItems, totalPages, startIdx, endIdx);
     }
 
     function loadBookmarkedJobs() {
@@ -208,58 +347,92 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Filtering & Sorting ---
-    function applyFilters() {
+    function updateFilterUI(hasActiveFilters, hasSearchText) {
+        if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !hasSearchText);
+        if (clearAllFiltersBtn) clearAllFiltersBtn.classList.toggle('hidden', !hasActiveFilters);
+    }
+
+    function applyFilters(preservePage) {
         const searchValue = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        const tokens = searchValue ? searchValue.split(/\s+/).filter(Boolean) : [];
         const typeValue = typeFilter ? typeFilter.value : '';
         const catValue = categoryFilter ? categoryFilter.value : '';
         const regValue = regionFilter ? regionFilter.value : '';
         const sortValue = sortFilter ? sortFilter.value : 'default';
 
+        updateFilterUI(Boolean(searchValue || typeValue || catValue || regValue), Boolean(searchValue));
+
         filteredJobs = allJobs.filter(job => {
-            const matchesSearch = !searchValue ||
-                (job.title || '').toLowerCase().includes(searchValue) ||
-                (job.company || '').toLowerCase().includes(searchValue) ||
-                (job.location || '').toLowerCase().includes(searchValue) ||
-                (job.category || '').toLowerCase().includes(searchValue) ||
-                (job.tags || []).some(tag => tag.toLowerCase().includes(searchValue));
-
-            const matchesType = !typeValue || job.type === typeValue;
-            const matchesCat = !catValue || (catValue === 'India & Diploma' ? !job.id.startsWith('s27-') : job.category === catValue);
-            const locLower = (job.location || '').toLowerCase();
-            const matchesReg = !regValue ||
-                (regValue === 'India' && /india|maharashtra|pune|mumbai|bengaluru|hyderabad|chennai|noida|pan india/i.test(locLower)) ||
-                (regValue === 'Remote' && locLower.includes('remote'));
-
-            return matchesSearch && matchesType && matchesCat && matchesReg;
+            if (typeValue && job.type !== typeValue) return false;
+            if (catValue && (catValue === 'India & Diploma' ? !job._isCurated : job.category !== catValue)) return false;
+            if (regValue === 'India' && !job._isIndia) return false;
+            if (regValue === 'Remote' && !job._isRemote) return false;
+            if (tokens.length > 0) {
+                for (let i = 0; i < tokens.length; i++) {
+                    if (job._searchText.indexOf(tokens[i]) === -1) return false;
+                }
+            }
+            return true;
         });
 
         if (sortValue === 'latest') {
-            filteredJobs.sort((a, b) => new Date(b.posted) - new Date(a.posted));
+            filteredJobs.sort((a, b) => b._postedTs - a._postedTs);
         } else if (sortValue === 'deadline') {
-            filteredJobs.sort((a, b) => {
-                const ta = Date.parse(a.deadline);
-                const tb = Date.parse(b.deadline);
-                if (isNaN(ta) && isNaN(tb)) return 0;
-                if (isNaN(ta)) return 1;
-                if (isNaN(tb)) return -1;
-                return ta - tb;
-            });
+            filteredJobs.sort((a, b) => a._deadlineTs - b._deadlineTs);
         }
 
-        jobsDisplayed = jobsPerPage;
+        if (!preservePage) currentPage = 1;
         renderJobs();
+        syncUrlState();
     }
 
-    if (searchInput) searchInput.addEventListener("input", applyFilters);
-    if (typeFilter) typeFilter.addEventListener("change", applyFilters);
-    if (categoryFilter) categoryFilter.addEventListener("change", applyFilters);
-    if (regionFilter) regionFilter.addEventListener("change", applyFilters);
-    if (sortFilter) sortFilter.addEventListener("change", applyFilters);
+    function resetAllFilters() {
+        if (searchInput) searchInput.value = '';
+        if (typeFilter) typeFilter.value = '';
+        if (categoryFilter) categoryFilter.value = '';
+        if (regionFilter) regionFilter.value = '';
+        if (sortFilter) sortFilter.value = 'default';
+        applyFilters(false);
+    }
 
-    if (loadMoreBtn) {
-        loadMoreBtn.addEventListener('click', () => {
-            jobsDisplayed += jobsPerPage;
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !searchInput.value.trim());
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => applyFilters(false), 180);
+        });
+        searchInput.addEventListener("keydown", (e) => {
+            if (e.key === 'Enter') {
+                clearTimeout(searchTimer);
+                applyFilters(false);
+            } else if (e.key === 'Escape' && searchInput.value) {
+                searchInput.value = '';
+                clearTimeout(searchTimer);
+                applyFilters(false);
+            }
+        });
+    }
+    if (clearSearchBtn && searchInput) {
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearTimeout(searchTimer);
+            applyFilters(false);
+            searchInput.focus();
+        });
+    }
+    if (clearAllFiltersBtn) clearAllFiltersBtn.addEventListener('click', resetAllFilters);
+    if (noResultsResetBtn) noResultsResetBtn.addEventListener('click', resetAllFilters);
+    if (typeFilter) typeFilter.addEventListener("change", () => applyFilters(false));
+    if (categoryFilter) categoryFilter.addEventListener("change", () => applyFilters(false));
+    if (regionFilter) regionFilter.addEventListener("change", () => applyFilters(false));
+    if (sortFilter) sortFilter.addEventListener("change", () => applyFilters(false));
+    if (perPageSelect) {
+        perPageSelect.addEventListener("change", () => {
+            jobsPerPage = parseInt(perPageSelect.value, 10) || 12;
+            currentPage = 1;
             renderJobs();
+            syncUrlState();
+            smoothScrollToResults();
         });
     }
 
