@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${statusHTML}
             <div class="flex justify-between items-start mb-4 pr-14">
                 <div class="flex items-center">
-                    <img src="${escHtml(job.logo || fallbackLogo)}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-12 w-12 object-contain rounded-lg p-1 border border-gray-200 bg-white mr-3 flex-shrink-0">
+                    <img src="${escHtml(job.logo || fallbackLogo)}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-12 w-12 object-contain rounded-lg p-1 border border-gray-200 bg-white mr-3 flex-shrink-0">
                     <div class="min-w-0">
                         <h3 class="text-base sm:text-lg font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-200 leading-snug"><a href="job-detail.html?id=${encodeURIComponent(job.id)}">${escHtml(job.title)}</a></h3>
                         <p class="text-gray-600 text-sm font-medium truncate">${escHtml(job.company)}</p>
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
         card.innerHTML = `
             <div>
                 <div class="flex items-center mb-3">
-                    <img src="${escHtml(job.logo || fallbackLogo)}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-10 w-10 object-contain rounded-md p-1 border bg-white mr-3">
+                    <img src="${escHtml(job.logo || fallbackLogo)}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-10 w-10 object-contain rounded-md p-1 border bg-white mr-3">
                     <div class="min-w-0">
                         <h4 class="font-semibold text-gray-800 leading-tight truncate"><a href="job-detail.html?id=${encodeURIComponent(job.id)}" class="hover:text-blue-600">${escHtml(job.title)}</a></h4>
                         <p class="text-gray-500 text-sm truncate">${escHtml(job.company)}</p>

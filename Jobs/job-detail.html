@@ -14,10 +14,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Job Details - MSBTE Notes & Info</title>
-    <meta name="description" content="Detailed information about a specific job opening on the MSBTE Notes & Info job portal.">
-    <meta name="keywords" content="Job Details, Career Opportunity, MSBTE Jobs, Diploma Jobs">
+    <meta name="description" content="Detailed job description, eligibility, salary, location, and official apply link on MSBTE Notes & Info Job Portal.">
+    <meta name="keywords" content="Job Details, Career Opportunity, MSBTE Jobs, Diploma Jobs, Internships">
     <meta name="author" content="MSBTE Notes & Info Team">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="geo.region" content="IN-MH">
+    <meta name="geo.placename" content="Maharashtra, India">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:site_name" content="MSBTE Notes & Info">
+    <meta property="og:url" content="https://msbtenotes-info.netlify.app/jobs/job-detail">
+    <meta property="og:title" content="Job Details - MSBTE Notes & Info">
+    <meta property="og:description" content="View verified role details, eligibility, location, and direct official company apply links on MSBTE Notes & Info.">
+    <meta property="og:image" content="https://msbtenotes-info.netlify.app/resourse/MSBTE%20NOTES%20AND%20INFORMATION.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Job Details - MSBTE Notes & Info">
+    <meta property="twitter:description" content="View verified role details, eligibility, location, and direct official company apply links on MSBTE Notes & Info.">
+    <meta property="twitter:image" content="https://msbtenotes-info.netlify.app/resourse/MSBTE%20NOTES%20AND%20INFORMATION.png">
+
     <link rel="canonical" href="https://msbtenotes-info.netlify.app/jobs/job-detail">
+    <link rel="alternate" hreflang="en-in" href="https://msbtenotes-info.netlify.app/jobs/job-detail">
 
     <!-- Breadcrumb Structured Data -->
     <script type="application/ld+json" id="breadcrumb-structured-data">
@@ -33,7 +53,7 @@
         "@type": "ListItem",
         "position": 2,
         "name": "Job Portal",
-        "item": "https://msbtenotes-info.netlify.app/jobs/index"
+        "item": "https://msbtenotes-info.netlify.app/jobs/"
       },{
         "@type": "ListItem",
         "position": 3,
@@ -116,17 +136,25 @@
                 </svg>
                 MSBTE Notes & Info
             </a>
-            <div class="hidden md:flex space-x-6">
-                <a href="/about" class="hover:text-blue-600">About</a>
-                <a href="/contact" class="hover:text-blue-600">Contact</a>
-                <a href="/privacy-policy" class="hover:text-blue-600">Privacy</a>
+            <div class="hidden md:flex items-center space-x-6 font-medium text-gray-700">
+                <a href="/" class="hover:text-blue-600">Home</a>
+                <a href="/notes" class="hover:text-blue-600">Notes</a>
+                <a href="/question-papers" class="hover:text-blue-600">PYQ</a>
+                <a href="/internships" class="hover:text-blue-600">Internships</a>
+                <a href="/jobs/" class="text-blue-600 font-semibold">Jobs</a>
+                <a href="/blog" class="hover:text-blue-600">Blogs</a>
+                <a href="https://academia-in.web.app/" target="_blank" rel="noopener" class="hover:text-blue-600">Academia Web</a>
             </div>
-            <button onclick="toggleMobileMenu()" class="md:hidden text-blue-600 text-3xl font-bold">≡</button>
+            <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden text-blue-600 text-3xl font-bold">≡</button>
         </div>
-        <div id="mobileNav" class="md:hidden hidden bg-white shadow px-4 py-2">
-            <a href="/about" class="block py-2">About</a>
-            <a href="/contact" class="block py-2">Contact</a>
-            <a href="/privacy-policy" class="block py-2">Privacy Policy</a>
+        <div id="mobileNav" class="md:hidden hidden bg-white shadow px-4 py-2 space-y-1">
+            <a href="/" class="block py-2 hover:text-blue-600">Home</a>
+            <a href="/notes" class="block py-2 hover:text-blue-600">Notes</a>
+            <a href="/question-papers" class="block py-2 hover:text-blue-600">PYQ</a>
+            <a href="/internships" class="block py-2 hover:text-blue-600">Internships</a>
+            <a href="/jobs/" class="block py-2 text-blue-600 font-semibold">Jobs</a>
+            <a href="/blog" class="block py-2 hover:text-blue-600">Blogs</a>
+            <a href="https://academia-in.web.app/" target="_blank" rel="noopener" class="block py-2 hover:text-blue-600">Academia Web</a>
         </div>
     </nav>
     <script>
@@ -208,6 +236,9 @@
                 <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
                 <ul class="space-y-2 text-sm">
                     <li><a href="/" class="hover:underline">Home</a></li>
+                    <li><a href="/internships" class="hover:underline">Internships</a></li>
+                    <li><a href="/jobs/" class="hover:underline">Job Portal</a></li>
+                    <li><a href="https://academia-in.web.app/" target="_blank" rel="noopener" class="hover:underline">Academia Web Portal</a></li>
                     <li><a href="/about" class="hover:underline">About</a></li>
                     <li><a href="/contact" class="hover:underline">Contact</a></li>
                     <li><a href="/privacy-policy" class="hover:underline">Privacy Policy</a></li>
@@ -217,7 +248,7 @@
                 <h3 class="text-xl font-semibold mb-4">Contact</h3>
                 <p class="text-sm mb-2">📧 info.mraaglave@gmail.com</p>
                 <p class="text-sm mb-2">📱 +91 70832 36221</p>
-                <a href="https://chat.whatsapp.com/KFcI5VeJOpjLPgp30NXMfQ" target="_blank"
+                <a href="https://chat.whatsapp.com/KFcI5VeJOpjLPgp30NXMfQ" target="_blank" rel="noopener noreferrer"
                     class="inline-block mt-4 bg-white text-blue-600 px-4 py-2 rounded-full font-semibold hover:bg-gray-100">
                     Join WhatsApp Community
                 </a>
@@ -225,7 +256,7 @@
         </div>
         <div class="text-center mt-10 text-sm text-blue-100">
         <div class="flex justify-center mt-8">
-            <a href="https://www.producthunt.com/products/msbte-notes-info/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-msbte&#0045;notes&#0045;info" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1131454&theme=light" alt="MSBTE&#0032;Notes&#0032;&#0038;&#0032;Info - we&#0032;provide&#0032;free&#0032;&#0038;&#0032;premium&#0032;study&#0032;materials&#0032;&#0038;&#0032;notes&#0032;for&#0032;msbte&#0032; | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
+            <a href="https://www.producthunt.com/products/msbte-notes-info/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-msbte&#0045;notes&#0045;info" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1131454&theme=light" alt="MSBTE Notes & Info | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
         </div>
             &copy; 2026 MSBTE Notes & Info. All rights reserved.
         </div>
@@ -283,7 +314,7 @@
                     const isCurrentJobBookmarked = !!bookmarkedJobs[job.id];
                     const bookmarkedClass = isCurrentJobBookmarked ? 'text-yellow-500' : 'text-gray-400';
 
-                    const tagsHTML = job.tags.map(tag => `<span class="inline-block bg-blue-50 text-blue-700 px-2 py-1 rounded-full text-xs font-medium">${tag}</span>`).join(" ");
+                    const tagsHTML = (job.tags || []).map(tag => `<span class="inline-block bg-blue-50 text-blue-700 px-2 py-1 rounded-full text-xs font-medium">${tag}</span>`).join(" ");
 
                     let statusHTML = '';
                     if (job.status) {
@@ -298,7 +329,7 @@
                     jobDetailContainer.innerHTML = `
                         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-6">
                             <div class="flex items-start">
-                                <img src="${job.logo}" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackLetter}'" alt="${job.company} Logo" class="h-16 w-16 object-contain rounded-lg p-1 border bg-white flex-shrink-0 mr-4">
+                                <img src="${job.logo || 'data:image/svg+xml;utf8,' + fallbackLetter}" onload="if(this.naturalWidth<=16){this.src='data:image/svg+xml;utf8,${fallbackLetter}'}" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackLetter}'" alt="${job.company} Logo" class="h-16 w-16 object-contain rounded-lg p-1 border bg-white flex-shrink-0 mr-4">
                                 <div class="flex-grow min-w-0">
                                     <h1 class="text-3xl font-bold text-blue-700 font-display mb-1" style="font-size: clamp(1.4rem, 5vw, 2.25rem); line-height: 1.3;">${job.title}</h1>
                                     <p class="text-xl text-gray-700">${job.company}</p>
@@ -385,7 +416,9 @@
                         </div>
                     `;
                     jobTitleBreadcrumb.textContent = job.title;
-                    document.title = `${job.title} - Job Details - MSBTE Notes & Info`;
+                    document.title = `${job.title} at ${job.company} - MSBTE Notes & Info`;
+                    const metaDesc = document.querySelector('meta[name="description"]');
+                    if (metaDesc) metaDesc.setAttribute('content', `${job.title} at ${job.company} (${job.location}). Apply directly via official link on MSBTE Notes & Info.`);
 
                     // Update breadcrumb structured data for SEO
                     if (breadcrumbStructuredData) {

@@ -17,7 +17,7 @@
         "posted": "2026-12-27",
         "deadline": "Rolling (2026-27)",
         "status": "Hot",
-        "logo": "https://www.google.com/s2/favicons?domain=education.gov.in&sz=128",
+        "logo": "/resourse/logos/nats.svg",
         "description": "Official National Apprenticeship Training Scheme (NATS 2.0) portal for MSBTE diploma holders in Engineering and Technology across PSU, central, state government, and leading private industries in Maharashtra and India."
     },
     {
@@ -36,7 +36,7 @@
         "posted": "2026-12-26",
         "deadline": "Rolling (2026-27)",
         "status": "New",
-        "logo": "https://www.google.com/s2/favicons?domain=aicte-india.org&sz=128",
+        "logo": "/resourse/logos/aicte.svg",
         "description": "Browse verified technical internships, virtual labs, and skill training programs hosted on the official All India Council for Technical Education (AICTE) student internship portal."
     },
     {
@@ -55,7 +55,7 @@
         "posted": "2026-12-26",
         "deadline": "Rolling (2026-27)",
         "status": "New",
-        "logo": "https://www.google.com/s2/favicons?domain=deloitte.com&sz=128",
+        "logo": "/resourse/logos/deloitte.svg",
         "description": "Explore official early-career and technology internship tracks at Deloitte across consulting, engineering risk, analytics, and software delivery."
     },
     {
@@ -74,7 +74,7 @@
         "posted": "2026-12-25",
         "deadline": "Rolling (2026-27)",
         "status": "",
-        "logo": "https://www.google.com/s2/favicons?domain=accenture.com&sz=128",
+        "logo": "/resourse/logos/accenture.svg",
         "description": "Apply directly on Accenture India Careers for fresher and early-career analyst, SQL reporting, and data support roles across major Maharashtra and Indian tech hubs."
     },
     {
@@ -93,7 +93,7 @@
         "posted": "2026-12-25",
         "deadline": "Rolling (2026-27)",
         "status": "Hot",
-        "logo": "https://www.google.com/s2/favicons?domain=tcs.com&sz=128",
+        "logo": "/resourse/logos/tcs.svg",
         "description": "Official Tata Consultancy Services India career portal listing entry-level hiring drives, BPS, engineering trainee intakes, and internship tracks."
     },
     {
@@ -112,7 +112,7 @@
         "posted": "2026-12-24",
         "deadline": "Rolling (2026-27)",
         "status": "",
-        "logo": "https://www.google.com/s2/favicons?domain=ibm.com&sz=128",
+        "logo": "/resourse/logos/ibm.svg",
         "description": "Browse active IBM India software development, QA, associate system engineer, and student internship positions directly via IBM Careers."
     },
     {
@@ -131,7 +131,7 @@
         "posted": "2026-12-24",
         "deadline": "Rolling (2026-27)",
         "status": "",
-        "logo": "https://www.google.com/s2/favicons?domain=wipro.com&sz=128",
+        "logo": "/resourse/logos/wipro.svg",
         "description": "Official Wipro Careers portal for entry-level engineering tracks, Work Integrated Learning Programs (WILP), and fresh graduate/diploma hiring."
     },
     {
@@ -150,7 +150,7 @@
         "posted": "2026-12-23",
         "deadline": "Rolling (2026-27)",
         "status": "",
-        "logo": "https://www.google.com/s2/favicons?domain=infosys.com&sz=128",
+        "logo": "/resourse/logos/infosys.svg",
         "description": "Official Infosys career portal for Systems Associate, Operations Executive, and Engineering hiring tracks across India."
     },
     {
@@ -169,7 +169,7 @@
         "posted": "2026-12-23",
         "deadline": "Rolling (2026-27)",
         "status": "Hot",
-        "logo": "https://www.google.com/s2/favicons?domain=google.com&sz=128",
+        "logo": "/resourse/logos/google.svg",
         "description": "Official Google Careers Students hub for Software Engineering Internships, Associate Product Manager, and Student Training tracks."
     },
     {
@@ -188,7 +188,7 @@
         "posted": "2026-12-22",
         "deadline": "Rolling (2026-27)",
         "status": "",
-        "logo": "https://www.google.com/s2/favicons?domain=amazon.jobs&sz=128",
+        "logo": "/resourse/logos/amazon.svg",
         "description": "Search active Amazon India SDE Intern, Cloud Support Associate, and Operations Trainee vacancies directly on Amazon Jobs."
     },
     {
@@ -208,7 +208,7 @@
         "posted": "2026-12-20",
         "deadline": "Rolling",
         "status": "",
-        "logo": "https://img.naukimg.com/logo_images/groups/v1/7483631.gif",
+        "logo": "/resourse/logos/zenoids.svg",
         "description": "Hands-on web development internship covering frontend and backend stacks (HTML, CSS, JavaScript, PHP, Laravel, WordPress) with project mentorship and certificate."
     },
     {
@@ -227,7 +227,7 @@
         "posted": "2026-12-19",
         "deadline": "Rolling",
         "status": "",
-        "logo": "https://img.naukimg.com/logo_images/groups/v1/366920.gif",
+        "logo": "/resourse/logos/firstcry.svg",
         "description": "FirstCry.com is hiring creative Graphic Designers for full-time roles in Pune creating digital marketing creatives, social graphics, and motion assets."
     }
 ]
