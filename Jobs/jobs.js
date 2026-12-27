@@ -110,6 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return !!bookmarkedJobs[jobId];
     }
 
+    const LOGO_DEV_TOKEN = 'pk_Mg3XAPU3QqSkLxHtf5tWww';
+
+    function getLogoUrl(job) {
+        const raw = job && job.logo ? String(job.logo) : '';
+        if (raw && !raw.includes('google.com/s2/favicons')) return raw;
+        const company = (job && job.company ? String(job.company) : 'Job').trim();
+        return `https://img.logo.dev/name/${encodeURIComponent(company)}?token=${LOGO_DEV_TOKEN}&size=128&format=png`;
+    }
+
     function getInitialAvatarSvg(name) {
         const letter = escHtml((name || 'J').trim().charAt(0).toUpperCase());
         return `data:image/svg+xml;utf8,` + encodeURIComponent(
@@ -128,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function createJobCard(job) {
         const postedText = formatPostedLabel(job);
         const fallbackLogo = getInitialAvatarSvg(job.company);
+        const primaryLogo = getLogoUrl(job);
 
         const tagsHTML = (job.tags || []).slice(0, 4).map(tag =>
             `<span class="inline-block bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full text-xs font-medium mr-1.5 mb-1.5">${escHtml(tag)}</span>`
@@ -154,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${statusHTML}
             <div class="flex justify-between items-start mb-4 pr-14">
                 <div class="flex items-center">
-                    <img src="${escHtml(job.logo || fallbackLogo)}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-12 w-12 object-contain rounded-lg p-1 border border-gray-200 bg-white mr-3 flex-shrink-0">
+                    <img src="${escHtml(primaryLogo)}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-12 w-12 object-contain rounded-lg p-1 border border-gray-200 bg-white mr-3 flex-shrink-0">
                     <div class="min-w-0">
                         <h3 class="text-base sm:text-lg font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-200 leading-snug"><a href="job-detail.html?id=${encodeURIComponent(job.id)}">${escHtml(job.title)}</a></h3>
                         <p class="text-gray-600 text-sm font-medium truncate">${escHtml(job.company)}</p>
@@ -306,11 +316,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function createRecentJobCard(job) {
         const card = document.createElement("div");
         const fallbackLogo = getInitialAvatarSvg(job.company);
+        const primaryLogo = getLogoUrl(job);
         card.className = "job-card p-5 relative flex flex-col justify-between opacity-0";
         card.innerHTML = `
             <div>
                 <div class="flex items-center mb-3">
-                    <img src="${escHtml(job.logo || fallbackLogo)}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-10 w-10 object-contain rounded-md p-1 border bg-white mr-3">
+                    <img src="${escHtml(primaryLogo)}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-10 w-10 object-contain rounded-md p-1 border bg-white mr-3">
                     <div class="min-w-0">
                         <h4 class="font-semibold text-gray-800 leading-tight truncate"><a href="job-detail.html?id=${encodeURIComponent(job.id)}" class="hover:text-blue-600">${escHtml(job.title)}</a></h4>
                         <p class="text-gray-500 text-sm truncate">${escHtml(job.company)}</p>

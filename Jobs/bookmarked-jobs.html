@@ -290,11 +290,19 @@
                 return `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56"><rect width="56" height="56" rx="10" fill="#EFF6FF"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="24" fill="#2563EB">${letter}</text></svg>`)}`;
             }
 
+            function getLogoUrl(job) {
+                const raw = job && job.logo ? String(job.logo) : '';
+                if (raw && !raw.includes('google.com/s2/favicons')) return raw;
+                const company = (job && job.company ? String(job.company) : 'Job').trim();
+                return `https://img.logo.dev/name/${encodeURIComponent(company)}?token=pk_Mg3XAPU3QqSkLxHtf5tWww&size=128&format=png`;
+            }
+
             function createJobCard(job) {
                 const daysAgo = Math.floor((new Date() - new Date(job.posted)) / (1000 * 60 * 60 * 24));
                 const postedText = job.age ? escapeHtml(job.age) : (isNaN(daysAgo) || daysAgo <= 0 ? 'Today' : (daysAgo > 60 ? 'Active' : `${daysAgo} day${daysAgo > 1 ? 's' : ''} ago`));
                 const tagsHTML = (job.tags || []).map(tag => `<span class="inline-block bg-blue-50 text-blue-700 px-2 py-1 rounded-full text-xs font-medium mr-1.5 mb-1.5">${escapeHtml(tag)}</span>`).join("");
                 const fallbackLogo = getCompanyLogoFallback(job.company);
+                const primaryLogo = getLogoUrl(job);
                 const safeTitle = escapeHtml(job.title);
                 const safeCompany = escapeHtml(job.company);
                 const safeLocation = escapeHtml(job.location);
@@ -312,7 +320,7 @@
                     ${statusHTML}
                     <div class="flex justify-between items-start mb-4">
                         <div class="flex items-center">
-                            <img src="${job.logo || fallbackLogo}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${safeCompany} Logo" class="h-14 w-14 object-contain rounded-md p-1 border border-gray-200 bg-white flex-shrink-0 mr-4">
+                            <img src="${escapeHtml(primaryLogo)}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${safeCompany} Logo" class="h-14 w-14 object-contain rounded-md p-1 border border-gray-200 bg-white flex-shrink-0 mr-4">
                             <div>
                                 <h3 class="text-lg font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-200"><a href="job-detail.html?id=${encodeURIComponent(job.id)}">${safeTitle}</a></h3>
                                 <p class="text-gray-600 text-sm font-medium">${safeCompany}</p>
