@@ -24,6 +24,8 @@
 /Branches/elective-315363-product-design-and-development.html    /branches/elective-315367-product-design-and-development    301!
 /sitemap.html    /sitemap    301!
 /Ads.txt    /ads.txt    301!
+/Jobs/jobs.html    /jobs/    301!
+/jobs/jobs    /jobs/    301!
 
 # ------------------------------------------
 # 3. Clean canonical 301 redirects (Case folding handled via clean internal links & canonicals)

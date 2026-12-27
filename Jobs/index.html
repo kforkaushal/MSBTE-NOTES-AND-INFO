@@ -77,13 +77,6 @@
     <!-- Preload key images -->
     <link rel="preload" as="image"
         href="https://msbtenotes-info.netlify.app/resourse/MSBTE%20NOTES%20AND%20INFORMATION.png">
-    <link rel="preload" as="image"
-        href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/LinkedIn_logo_initials.png/100px-LinkedIn_logo_initials.png">
-    <link rel="preload" as="image"
-        href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Indeed_logo.svg/150px-Indeed_logo.svg.png">
-    <link rel="preload" as="image" href="https://static.naukimg.com/s/4/100/i/naukri_Logo.png">
-    <link rel="preload" as="image"
-        href="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Glassdoor_logo.svg/150px-Glassdoor_logo.svg.png">
 
 
     <!-- Fonts & Tailwind -->
@@ -354,18 +347,27 @@
                 </svg>
                 MSBTE Notes & Info
             </a>
-            <div class="hidden md:flex space-x-6">
-                <a href="/about" class="hover:text-blue-600">About</a>
-                <a href="/contact" class="hover:text-blue-600">Contact</a>
-                <a href="/privacy-policy" class="hover:text-blue-600">Privacy</a>
+            <div class="hidden md:flex space-x-5 items-center text-sm font-medium text-gray-700">
+                <a href="/" class="hover:text-blue-600">Home</a>
+                <a href="/notes/" class="hover:text-blue-600">Notes</a>
+                <a href="/pyq/" class="hover:text-blue-600">PYQ</a>
+                <a href="/internships" class="hover:text-blue-600">Internships</a>
+                <a href="/Jobs/" class="text-blue-600 font-semibold">Jobs</a>
+                <a href="/#blogs" class="hover:text-blue-600">Blogs</a>
+                <a href="https://academia-in.web.app/" target="_blank" rel="noopener"
+                    class="bg-blue-600 text-white px-3.5 py-1.5 rounded-full text-xs font-semibold hover:bg-blue-700 transition">Academia Web</a>
             </div>
             <button id="mobileMenuBtn" aria-label="Toggle mobile menu"
                 class="md:hidden text-blue-600 text-3xl font-bold">≡</button>
         </div>
-        <div id="mobileNav" class="md:hidden hidden bg-white shadow px-4 py-2">
-            <a href="/about" class="block py-2">About</a>
-            <a href="/contact" class="block py-2">Contact</a>
-            <a href="/privacy-policy" class="block py-2">Privacy Policy</a>
+        <div id="mobileNav" class="md:hidden hidden bg-white shadow px-4 py-3 space-y-1 text-sm">
+            <a href="/" class="block py-2 text-gray-700">Home</a>
+            <a href="/notes/" class="block py-2 text-gray-700">Study Notes</a>
+            <a href="/pyq/" class="block py-2 text-gray-700">Question Papers</a>
+            <a href="/internships" class="block py-2 text-gray-700">Internships</a>
+            <a href="/Jobs/" class="block py-2 text-blue-600 font-semibold">Jobs</a>
+            <a href="/#blogs" class="block py-2 text-gray-700">Blogs</a>
+            <a href="https://academia-in.web.app/" target="_blank" rel="noopener" class="block py-2 text-blue-600 font-semibold">Academia Web Portal</a>
         </div>
     </nav>
 
@@ -495,31 +497,58 @@
                                 clip-rule="evenodd" />
                         </svg>
                     </div>
-                    <div class="flex items-center gap-3 flex-wrap">
+                    <div class="flex items-center flex-wrap gap-2.5">
                         <label for="typeFilter" class="sr-only">Filter by job type</label>
                         <select id="typeFilter"
-                            class="py-3 px-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full md:w-auto text-gray-700 bg-white cursor-pointer">
+                            class="py-3 px-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full sm:w-auto text-sm text-gray-700 bg-white cursor-pointer">
                             <option value="">All Job Types</option>
                             <option value="Full-time">Full-time</option>
-                            <option value="Part-time">Part-time</option>
-                            <option value="Internship">Internship</option>
+                            <option value="Internship">Internship (1,750+)</option>
+                            <option value="Apprenticeship">Diploma NATS</option>
                             <option value="Fresher">Fresher</option>
+                        </select>
+                        <label for="categoryFilter" class="sr-only">Filter by category</label>
+                        <select id="categoryFilter"
+                            class="py-3 px-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full sm:w-auto text-sm text-gray-700 bg-white cursor-pointer">
+                            <option value="">All Tracks</option>
+                            <option value="India & Diploma">India &amp; Diploma Portals</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="Data Science & AI/ML">Data Science &amp; AI/ML</option>
+                            <option value="Hardware Engineering">Hardware Engineering</option>
+                            <option value="Product Management">Product Management</option>
+                            <option value="Quantitative Finance">Quantitative Finance</option>
+                        </select>
+                        <label for="regionFilter" class="sr-only">Filter by region</label>
+                        <select id="regionFilter"
+                            class="py-3 px-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full sm:w-auto text-sm text-gray-700 bg-white cursor-pointer">
+                            <option value="">All Locations</option>
+                            <option value="India">India / Maharashtra</option>
+                            <option value="Remote">Remote Friendly</option>
                         </select>
                         <label for="sortFilter" class="sr-only">Sort jobs</label>
                         <select id="sortFilter"
-                            class="py-3 px-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full md:w-auto text-gray-700 bg-white cursor-pointer">
-                            <option value="latest">Sort by: Latest</option>
-                            <option value="deadline">Sort by: Deadline</option>
+                            class="py-3 px-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full sm:w-auto text-sm text-gray-700 bg-white cursor-pointer">
+                            <option value="default">Sort: Featured &amp; Latest</option>
+                            <option value="latest">Sort: Newest Date</option>
+                            <option value="deadline">Sort: Deadline</option>
                         </select>
                         <a href="./bookmarked-jobs.html" id="viewBookmarksBtn"
-                            class="flex items-center justify-center py-3 px-4 bg-white border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition w-full md:w-auto">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-yellow-500"
+                            class="flex items-center justify-center py-3 px-4 bg-white border border-gray-300 rounded-lg text-sm text-gray-700 font-medium hover:bg-gray-50 transition w-full sm:w-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 text-yellow-500"
                                 viewBox="0 0 20 20" fill="currentColor">
                                 <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
                             </svg>
-                            My Bookmarks
+                            Bookmarks
                         </a>
+                        <button type="button" id="openJobAlertBtn"
+                            class="flex items-center justify-center py-3 px-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-700 font-semibold hover:bg-blue-100 transition w-full sm:w-auto">
+                            Job Alerts
+                        </button>
                     </div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-gray-500">
+                    <span id="resultsCount">Loading verified opportunities...</span>
+                    <span>Direct official company career links only &bull; Updated Dec 2026</span>
                 </div>
             </div>
 
@@ -570,24 +599,20 @@
             </h2>
             <div class="scroller" data-animated="true">
                 <div class="scroller__inner">
-                    <img class="scroller-logo" loading="lazy" decoding="async" width="100" height="100"
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/LinkedIn_logo_initials.png/100px-LinkedIn_logo_initials.png"
-                        alt="LinkedIn" />
-                    <img class="scroller-logo" loading="lazy" decoding="async" width="150" height="40"
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Indeed_logo.svg/150px-Indeed_logo.svg.png"
-                        alt="Indeed" />
-                    <img class="scroller-logo" loading="lazy" decoding="async" width="160" height="32"
-                        style="height: 32px;" src="https://static.naukimg.com/s/4/100/i/naukri_Logo.png"
-                        alt="Naukri.com" />
-                    <img class="scroller-logo" loading="lazy" decoding="async" width="150" height="35"
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Glassdoor_logo.svg/150px-Glassdoor_logo.svg.png"
-                        alt="Glassdoor" />
-                    <img class="scroller-logo" loading="lazy" decoding="async" width="180" height="36"
-                        style="height: 36px;"
-                        src="https://internshala.com/static/images/common/new_internshala_logo.svg" alt="Internshala" />
-                    <img class="scroller-logo" loading="lazy" decoding="async" width="150" height="45"
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/150px-Amazon_logo.svg.png"
-                        alt="Amazon Jobs" />
+                    <img class="scroller-logo" loading="lazy" decoding="async" width="48" height="48"
+                        src="https://www.google.com/s2/favicons?domain=linkedin.com&sz=128" alt="LinkedIn" />
+                    <img class="scroller-logo" loading="lazy" decoding="async" width="48" height="48"
+                        src="https://www.google.com/s2/favicons?domain=naukri.com&sz=128" alt="Naukri" />
+                    <img class="scroller-logo" loading="lazy" decoding="async" width="48" height="48"
+                        src="https://www.google.com/s2/favicons?domain=nvidia.com&sz=128" alt="NVIDIA" />
+                    <img class="scroller-logo" loading="lazy" decoding="async" width="48" height="48"
+                        src="https://www.google.com/s2/favicons?domain=google.com&sz=128" alt="Google" />
+                    <img class="scroller-logo" loading="lazy" decoding="async" width="48" height="48"
+                        src="https://www.google.com/s2/favicons?domain=ibm.com&sz=128" alt="IBM" />
+                    <img class="scroller-logo" loading="lazy" decoding="async" width="48" height="48"
+                        src="https://www.google.com/s2/favicons?domain=deloitte.com&sz=128" alt="Deloitte" />
+                    <img class="scroller-logo" loading="lazy" decoding="async" width="48" height="48"
+                        src="https://www.google.com/s2/favicons?domain=siemens.com&sz=128" alt="Siemens" />
                 </div>
             </div>
         </div>
@@ -666,6 +691,8 @@
                 <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
                 <ul class="space-y-2 text-sm">
                     <li><a href="/" class="hover:underline">Home</a></li>
+                    <li><a href="/internships" class="hover:underline">Internships</a></li>
+                    <li><a href="https://academia-in.web.app/" target="_blank" rel="noopener" class="hover:underline">Academia Web Portal</a></li>
                     <li><a href="/about" class="hover:underline">About</a></li>
                     <li><a href="/contact" class="hover:underline">Contact</a></li>
                     <li><a href="/privacy-policy" class="hover:underline">Privacy Policy</a></li>
@@ -736,48 +763,22 @@
         document.addEventListener('DOMContentLoaded', () => {
             const popup = document.getElementById('emailPopup');
             const closeBtn = document.getElementById('closePopupBtn');
+            const openBtn = document.getElementById('openJobAlertBtn');
 
-            const ONE_DAY_IN_MS = 24 * 60 * 60 * 1000;
-            const lastPopupTime = localStorage.getItem('popupLastShown');
-            const currentTime = new Date().getTime();
-
-            // Show popup if it hasn't been shown in the last 24 hours
-            if (!lastPopupTime || (currentTime - lastPopupTime > ONE_DAY_IN_MS)) {
-                setTimeout(() => {
-                    if (popup) {
-                        popup.style.display = 'flex';
-                        localStorage.setItem('popupLastShown', currentTime.toString());
-                    }
-                }, 5000);
+            if (openBtn && popup) {
+                openBtn.addEventListener('click', () => {
+                    popup.style.display = 'flex';
+                });
             }
 
-            // Focus trapping for popup
-            const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-            const firstFocusableElement = popup.querySelectorAll(focusableElements)[0];
-            const focusableContent = popup.querySelectorAll(focusableElements);
-            const lastFocusableElement = focusableContent[focusableContent.length - 1];
-
-            document.addEventListener('keydown', function (e) {
-                if (popup.style.display !== 'flex') return;
-
-                let isTabPressed = e.key === 'Tab' || e.keyCode === 9;
-                if (!isTabPressed) return;
-
-                if (e.shiftKey) { // if shift key pressed for shift + tab combination
-                    if (document.activeElement === firstFocusableElement) {
-                        lastFocusableElement.focus(); // move focus to the last focusable element
-                        e.preventDefault();
-                    }
-                } else { // if tab key is pressed
-                    if (document.activeElement === lastFocusableElement) { // if focused has reached to last focusable element
-                        firstFocusableElement.focus(); // move focus to the first focusable element
-                        e.preventDefault();
-                    }
-                }
-            });
-
-
-            if (closeBtn) closeBtn.addEventListener('click', () => popup.style.display = 'none');
+            if (closeBtn && popup) {
+                closeBtn.addEventListener('click', () => popup.style.display = 'none');
+            }
+            if (popup) {
+                popup.addEventListener('click', (e) => {
+                    if (e.target === popup) popup.style.display = 'none';
+                });
+            }
         });
     </script>
 <script src="../whatsapp-popup.js" defer></script>
