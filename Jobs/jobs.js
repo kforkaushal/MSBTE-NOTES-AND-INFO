@@ -153,10 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.textContent = label;
             if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
             btn.className = isActive
-                ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm mr-1 mb-1'
+                ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm mr-1 mb-1'
                 : isDisabled
-                    ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-gray-100 text-gray-400 cursor-not-allowed mr-1 mb-1'
-                    : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-gray-300 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition mr-1 mb-1';
+                    ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-gray-100 text-gray-400 cursor-not-allowed mr-1 mb-1'
+                    : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-gray-300 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition mr-1 mb-1';
             if (isDisabled) btn.disabled = true;
             if (!isDisabled && !isActive && targetPage !== null) {
                 btn.addEventListener('click', () => goToPage(targetPage));
@@ -297,27 +297,27 @@ document.addEventListener('DOMContentLoaded', () => {
             : (job.type === 'Apprenticeship' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800');
 
         const card = document.createElement("div");
-        card.className = "job-card p-6 relative";
+        card.className = "job-card p-4 sm:p-6 relative";
         card.innerHTML = `
         <div>
             ${statusHTML}
-            <div class="flex justify-between items-start mb-4 pr-14">
-                <div class="flex items-center">
-                    <img src="${escHtml(primaryLogo)}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-12 w-12 object-contain rounded-lg p-1 border border-gray-200 bg-white mr-3 flex-shrink-0">
+            <div class="flex justify-between items-start mb-4 pr-12">
+                <div class="flex items-center min-w-0">
+                    <img src="${escHtml(primaryLogo)}" onload="if(this.naturalWidth<=16){this.src='${fallbackLogo}'}" onerror="this.onerror=null;this.src='${fallbackLogo}'" alt="${escHtml(job.company)} Logo" loading="lazy" class="h-11 w-11 sm:h-12 sm:w-12 object-contain rounded-lg p-1 border border-gray-200 bg-white mr-3 flex-shrink-0">
                     <div class="min-w-0">
-                        <h3 class="text-base sm:text-lg font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-200 leading-snug"><a href="job-detail.html?id=${encodeURIComponent(job.id)}">${escHtml(job.title)}</a></h3>
+                        <h3 class="text-base sm:text-lg font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-200 leading-snug break-words"><a href="job-detail.html?id=${encodeURIComponent(job.id)}">${escHtml(job.title)}</a></h3>
                         <p class="text-gray-600 text-sm font-medium truncate">${escHtml(job.company)}</p>
                     </div>
                 </div>
             </div>
             <div class="flex items-center text-xs sm:text-sm text-gray-500 flex-wrap mb-3">
-                <div class="flex items-center mr-4 mb-1.5">
+                <div class="flex items-center mr-3 sm:mr-4 mb-1.5 min-w-0 max-w-full">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 flex-shrink-0 text-blue-500" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
                     </svg>
-                    <span class="truncate" style="max-width: 14rem;" title="${escHtml(job.location)}">${escHtml(job.location)}</span>
+                    <span class="truncate" title="${escHtml(job.location)}">${escHtml(job.location)}</span>
                 </div>
-                <div class="flex items-center mr-4 mb-1.5">
+                <div class="flex items-center mr-3 sm:mr-4 mb-1.5">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 flex-shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.414-1.415L11 9.586V6z" clip-rule="evenodd" />
                     </svg>
@@ -331,14 +331,14 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="flex items-center mt-5 pt-2">
             <a href="job-detail.html?id=${encodeURIComponent(job.id)}"
-                class="flex-1 bg-gray-100 text-gray-700 px-3 py-2.5 rounded-lg font-semibold text-center hover:bg-gray-200 transition duration-300 text-xs sm:text-sm mr-2">
+                class="flex-1 bg-gray-100 text-gray-700 px-2.5 sm:px-3 py-2.5 rounded-lg font-semibold text-center hover:bg-gray-200 transition duration-300 text-xs sm:text-sm mr-2 whitespace-nowrap">
                 View Details
             </a>
             <a href="./apply-redirect.html?url=${encodeURIComponent(job.url)}" target="_blank"
-                class="flex-1 bg-blue-600 text-white px-3 py-2.5 rounded-lg font-semibold text-center hover:bg-blue-700 transition duration-300 text-xs sm:text-sm mr-2" rel="noopener noreferrer">
+                class="flex-1 bg-blue-600 text-white px-2.5 sm:px-3 py-2.5 rounded-lg font-semibold text-center hover:bg-blue-700 transition duration-300 text-xs sm:text-sm mr-2 whitespace-nowrap" rel="noopener noreferrer">
                 Official Apply &rarr;
             </a>
-            <button aria-label="Bookmark job" class="bookmark-btn p-2.5 rounded-lg hover:bg-gray-100 ${isBookmarked(job.id) ? 'text-yellow-500' : 'text-gray-400'}" data-job-id="${escHtml(job.id)}">
+            <button aria-label="Bookmark job" class="bookmark-btn p-2.5 rounded-lg hover:bg-gray-100 flex-shrink-0 ${isBookmarked(job.id) ? 'text-yellow-500' : 'text-gray-400'}" data-job-id="${escHtml(job.id)}">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
             </button>
         </div>

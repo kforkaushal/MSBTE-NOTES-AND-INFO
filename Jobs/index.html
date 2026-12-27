@@ -198,12 +198,14 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
         body {
             font-family: var(--font-body);
             background-color: var(--page-background);
             color: var(--text-primary);
+            overflow-x: hidden;
         }
 
         h1,
@@ -366,11 +368,16 @@
         }
 
         .scroller-logo {
-            height: 40px;
-            /* 2.5rem */
-            margin: 0 2.5rem;
-            /* 40px */
+            height: 34px;
+            margin: 0 1.25rem;
             object-fit: contain;
+        }
+
+        @media (min-width: 640px) {
+            .scroller-logo {
+                height: 40px;
+                margin: 0 2.5rem;
+            }
         }
 
         .ad-container {
@@ -394,14 +401,14 @@
     </style>
 </head>
 
-<body class="bg-gray-50 text-gray-900 pt-16">
+<body class="bg-gray-50 text-gray-900 pt-16 overflow-x-hidden">
 
     <!-- Header -->
     <nav class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
         <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
             <a href="/" aria-label="MSBTE Notes & Info Home"
-                class="flex items-center text-blue-600 font-bold text-xl font-display">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 mr-2" viewBox="0 0 576 512" fill="currentColor">
+                class="flex items-center text-blue-600 font-bold text-lg sm:text-xl font-display whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-7 sm:w-7 mr-2 flex-shrink-0" viewBox="0 0 576 512" fill="currentColor">
                     <path
                         d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z" />
                 </svg>
@@ -465,8 +472,8 @@
         </div>
 
         <!-- Hero Section -->
-        <header class="pt-20 pb-16 text-center px-4 bg-gradient-to-b from-blue-50 to-gray-50">
-            <h1 class="text-4xl md:text-5xl font-bold text-blue-600 font-display leading-tight">
+        <header class="pt-10 pb-10 sm:pt-16 sm:pb-14 text-center px-4 bg-gradient-to-b from-blue-50 to-gray-50">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-blue-600 font-display leading-tight">
                 Find Your Next Career Opportunity
             </h1>
             <p class="mt-4 text-gray-600 text-base md:text-lg max-w-3xl mx-auto">
@@ -543,14 +550,14 @@
         <!-- Jobs Listing Section -->
         <section id="jobsListingSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <!-- Search & Filters Section -->
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 mb-10">
-                <div class="flex flex-col md:flex-row md:items-center gap-4">
+            <div class="bg-white p-4 sm:p-6 rounded-xl shadow-md border border-gray-200 mb-8 sm:mb-10">
+                <div class="flex flex-col lg:flex-row lg:items-center gap-3">
                     <div class="relative flex-1">
                         <label for="searchInput" class="sr-only">Search for jobs</label>
                         <input id="searchInput" type="text" placeholder="Search by job title, company, skill, or city..."
-                            class="w-full py-3 pl-12 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-gray-800 placeholder-gray-500 bg-gray-50" />
+                            class="w-full py-3 pl-11 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-sm sm:text-base text-gray-800 placeholder-gray-500 bg-gray-50" />
                         <svg xmlns="http://www.w3.org/2000/svg"
-                            class="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none"
+                            class="absolute left-3.5 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none"
                             viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd"
                                 d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
@@ -563,10 +570,10 @@
                             </svg>
                         </button>
                     </div>
-                    <div class="flex items-center flex-wrap gap-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center lg:flex-wrap gap-2.5">
                         <label for="typeFilter" class="sr-only">Filter by job type</label>
                         <select id="typeFilter"
-                            class="py-3 px-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full sm:w-auto text-sm text-gray-700 bg-white cursor-pointer">
+                            class="py-2.5 sm:py-3 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full lg:w-auto text-sm text-gray-700 bg-white cursor-pointer">
                             <option value="">All Job Types</option>
                             <option value="Full-time">Full-time</option>
                             <option value="Internship">Internship (1,750+)</option>
@@ -575,7 +582,7 @@
                         </select>
                         <label for="categoryFilter" class="sr-only">Filter by category</label>
                         <select id="categoryFilter"
-                            class="py-3 px-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full sm:w-auto text-sm text-gray-700 bg-white cursor-pointer">
+                            class="py-2.5 sm:py-3 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full lg:w-auto text-sm text-gray-700 bg-white cursor-pointer">
                             <option value="">All Tracks</option>
                             <option value="India & Diploma">India &amp; Diploma Portals</option>
                             <option value="Software Engineering">Software Engineering</option>
@@ -586,33 +593,35 @@
                         </select>
                         <label for="regionFilter" class="sr-only">Filter by region</label>
                         <select id="regionFilter"
-                            class="py-3 px-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full sm:w-auto text-sm text-gray-700 bg-white cursor-pointer">
+                            class="py-2.5 sm:py-3 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full lg:w-auto text-sm text-gray-700 bg-white cursor-pointer">
                             <option value="">All Locations</option>
                             <option value="India">India / Maharashtra</option>
                             <option value="Remote">Remote Friendly</option>
                         </select>
                         <label for="sortFilter" class="sr-only">Sort jobs</label>
                         <select id="sortFilter"
-                            class="py-3 px-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full sm:w-auto text-sm text-gray-700 bg-white cursor-pointer">
+                            class="py-2.5 sm:py-3 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition w-full lg:w-auto text-sm text-gray-700 bg-white cursor-pointer">
                             <option value="default">Sort: Featured &amp; Latest</option>
                             <option value="latest">Sort: Newest Date</option>
                             <option value="deadline">Sort: Deadline</option>
                         </select>
-                        <a href="./bookmarked-jobs.html" id="viewBookmarksBtn"
-                            class="flex items-center justify-center py-3 px-4 bg-white border border-gray-300 rounded-lg text-sm text-gray-700 font-medium hover:bg-gray-50 transition w-full sm:w-auto">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 text-yellow-500"
-                                viewBox="0 0 20 20" fill="currentColor">
-                                <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
-                            </svg>
-                            Bookmarks
-                        </a>
-                        <a href="https://whatsapp.com/channel/0029Vap8lWS3QxRxxdmaSR36" target="_blank" rel="noopener noreferrer" id="openJobAlertBtn"
-                            class="flex items-center justify-center py-3 px-4 bg-green-50 border border-green-200 rounded-lg text-sm text-green-700 font-semibold hover:bg-green-100 transition w-full sm:w-auto">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 text-green-600" viewBox="0 0 20 20" fill="currentColor">
-                                <path d="M10 2a6 6 0 00-6 6v3.586l-1.707 1.707A1 1 0 003 15v4a1 1 0 001 1h12a1 1 0 001-1v-4a1 1 0 00-.293-.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
-                            </svg>
-                            Job Alerts
-                        </a>
+                        <div class="sm:col-span-2 lg:col-span-1 grid grid-cols-2 lg:flex gap-2.5">
+                            <a href="./bookmarked-jobs.html" id="viewBookmarksBtn"
+                                class="flex items-center justify-center py-2.5 sm:py-3 px-3.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-700 font-medium hover:bg-gray-50 transition whitespace-nowrap">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 text-yellow-500 flex-shrink-0"
+                                    viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
+                                </svg>
+                                Bookmarks
+                            </a>
+                            <a href="https://whatsapp.com/channel/0029Vap8lWS3QxRxxdmaSR36" target="_blank" rel="noopener noreferrer" id="openJobAlertBtn"
+                                class="flex items-center justify-center py-2.5 sm:py-3 px-3.5 bg-green-50 border border-green-200 rounded-lg text-sm text-green-700 font-semibold hover:bg-green-100 transition whitespace-nowrap">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 text-green-600 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M10 2a6 6 0 00-6 6v3.586l-1.707 1.707A1 1 0 003 15v4a1 1 0 001 1h12a1 1 0 001-1v-4a1 1 0 00-.293-.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
+                                </svg>
+                                Job Alerts
+                            </a>
+                        </div>
                     </div>
                 </div>
                 <div class="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between text-xs sm:text-sm text-gray-500">
@@ -637,7 +646,7 @@
             </div>
 
             <!-- Jobs Grid -->
-            <div id="jobsGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite" aria-atomic="true">
+            <div id="jobsGrid" class="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite" aria-atomic="true">
             </div>
             <div id="noResults" class="text-center text-gray-500 py-10 hidden">
                 <p class="mb-3">No jobs found matching your search or filter criteria.</p>
